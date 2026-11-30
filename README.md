@@ -18,6 +18,7 @@ This repo contains the source for various Chocolatey packages maintained by [Hac
 * Keep the `version` in `*.nuspec` in sync with the binary referenced by `tools/chocolateyinstall.ps1`
 * Pin download URLs to a specific version (for example, `/archive/jdk-25.0.5.1_windows-x64_bin.exe`) instead of `/latest/`, so the package version and the binary cannot drift apart
 * Update `Checksum64` whenever the installer URL changes. Oracle publishes a matching `.sha256` file next to each binary, for example `https://download.oracle.com/java/25/archive/jdk-25.0.5.1_windows-x64_bin.exe.sha256`
+* Use a jsDelivr URL pinned to a commit SHA for `iconUrl`, never `raw.githubusercontent.com` (the community feed rejects raw GitHub URLs for icons), for example `https://cdn.jsdelivr.net/gh/Hackpro-Team/choco-packages@<commit-sha>/assets/oracle-favicon.ico`
 * Build the package: `choco pack`
 * Test the package (as administrator): `choco install [packageName] -dv -s .`
 
